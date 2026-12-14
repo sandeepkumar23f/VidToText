@@ -1,10 +1,11 @@
 import os
+
 import whisper
+from dotenv import load_dotenv
+
+load_dotenv()
 
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
-
-_model = None
-
 
 def load_model():
     """Load the Whisper model once and reuse it."""
