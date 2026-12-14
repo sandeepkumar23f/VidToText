@@ -1,0 +1,34 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Downloaded & temporary media files
+downloads/
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.m4a
+
+# Vector DB & local model caches (for upcoming RAG & Whisper steps)
+chroma_db/
+*.sqlite3
+.cache/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

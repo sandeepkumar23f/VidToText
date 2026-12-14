@@ -1,0 +1,26 @@
+# UI & Environment
+streamlit
+python-dotenv
+
+# Audio Extraction & Local Whisper Transcription
+yt-dlp
+openai-whisper
+torch
+
+# LangChain LCEL & Groq LLM
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-groq
+
+# RAG: ChromaDB & Local HuggingFace Embeddings
+chromadb
+langchain-chroma
+langchain-huggingface
+sentence-transformers
+
+# PDF Export
+fpdf2
+
+pydub>=0.25
