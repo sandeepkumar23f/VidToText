@@ -44,7 +44,7 @@ def download_youtube_audio(url: str) -> str:
 
 
 def convert_to_wav(input_path: str) -> str:
-    """Convert any audio/video file to 16 kHz mono WAV using pydub."""
+    """Convert an uploaded audio/video file to 16 kHz mono WAV using pydub."""
     base_name = os.path.splitext(os.path.basename(input_path))[0]
     # "_16k" suffix avoids overwriting the input if it is already a .wav
     output_path = os.path.join(DOWNLOAD_DIR, f"{base_name}_16k.wav")
@@ -55,7 +55,22 @@ def convert_to_wav(input_path: str) -> str:
     return output_path
 
 
+def chunk_audio(wav_path: str, chunk_minutes: int = 10) -> list[str]:
+    """Split a WAV file into fixed-length chunks and return their paths."""
+    audio = AudioSegment.from_wav(wav_path)
+    chunk_ms = chunk_minutes * 60 * 1000
+    base = os.path.splitext(wav_path)[0]
 
-data = download_youtube_audio("https://www.youtube.com/watch?v=b7QwhuXFbKg&list=RDb7QwhuXFbKg&start_radio=1")
+    chunk_paths = []
+    for i, start in enumerate(range(0, len(audio), chunk_ms)):
+        chunk = audio[start:start + chunk_ms]
+        chunk_path = f"{base}_chunk_{i}.wav"
+        chunk.export(chunk_path, format="wav")
+        chunk_paths.append(chunk_path)
 
-print(convert_to_wav(data))
+    return chunk_paths
+
+
+if __name__ == "__main__":
+    wav = download_youtube_audio("https://www.youtube.com/watch?v=yr9ZWiLdegQ")
+    print(chunk_audio(wav))
