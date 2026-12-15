@@ -70,7 +70,17 @@ def chunk_audio(wav_path: str, chunk_minutes: int = 10) -> list[str]:
 
     return chunk_paths
 
+def process_input(source: str, chunk_minutes: int = 10) -> list[str]:
+    """Accept a YouTube URL or local media file path, convert to 16 kHz WAV, and return chunk paths."""
+    if source.startswith(("http://", "https://")):
+        wav_path = download_youtube_audio(source)
+    elif os.path.exists(source):
+        wav_path = convert_to_wav(source)
+    else:
+        raise ValueError(f"Invalid source: '{source}' is neither a valid URL nor an existing file.")
+
+    return chunk_audio(wav_path, chunk_minutes=chunk_minutes)
 
 if __name__ == "__main__":
-    wav = download_youtube_audio("https://www.youtube.com/watch?v=yr9ZWiLdegQ")
+    wav = download_youtube_audio("https://www.youtube.com/watch?v=0Zo47Ry8RRw&list=PLxCzCOWd7aiHQ9Qyo70JCTkTxczPnVC6s&index=4")
     print(chunk_audio(wav))
